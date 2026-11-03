@@ -739,6 +739,15 @@ button { font-family: inherit; }
 @media (max-width: 820px){ .engagement{ grid-template-columns: 1fr; gap: 6px; } .eng-meta{ flex-direction: row; gap: 12px; text-align:left; } }
 .quotes-grid{ grid-template-columns: repeat(3, minmax(0,1fr)); row-gap: 48px; }
 
+/* Recognition / honors */
+.honor{ display:grid; grid-template-columns: 72px 1fr; gap: 20px; padding: 20px 0; border-top: 1px solid var(--rule); }
+.honor:last-child{ border-bottom: 1px solid var(--rule); }
+.honor-year{ font-size: 12px; letter-spacing: .1em; color: var(--accent-ink); padding-top: 5px; }
+.honor-link{ color: inherit; text-decoration: none; border-bottom: 1px solid var(--rule-2); }
+.honor-link:hover{ color: var(--accent-ink); border-color: var(--accent-ink); }
+@media (max-width: 620px){ .honor{ grid-template-columns: 1fr; gap: 6px; } }
+.argument-note{ margin-top: 28px; padding: 16px 20px; border-left: 2px solid var(--accent); background: var(--bg-2); line-height: 1.55; }
+
 /* Tweaks panel */
 .tweaks-toggle{
   position: fixed; right: 18px; bottom: 18px;

@@ -68,6 +68,9 @@ function BookPage({ go }) {
               </p>
             ))}
           </div>
+          {book.argument_note && (
+            <p className="small argument-note"><Md>{book.argument_note}</Md></p>
+          )}
         </div>
       </section>
 
