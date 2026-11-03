@@ -13,52 +13,52 @@
     "Applicable to any industry, experience level, or career stage, _Perishable Knowledge_ is more than proof that humans still matter in the age of AI. It's proof that winning was never reserved for the smartest person in the room. You don't have to be a genius. You have to see the right insights first."
   ],
   "toc_eyebrow": "The Nine Laws",
-  "toc_caption": "Three parts, following the lifecycle of a perishable insight: explore, exploit, expire.",
+  "toc_caption": "Three parts, following the lifecycle of a perishable insight: exploration, exploitation, expiration.",
   "toc": [
     {
       "number": "I.",
-      "part": "Explore — finding insights worth having",
-      "title": "Hunt small but significant"
+      "part": "Part 1 — Exploration",
+      "title": "Hunt Small"
     },
     {
       "number": "II.",
       "part": "",
-      "title": "Look stupid, get smart"
+      "title": "Look Stupid, Get Smart"
     },
     {
       "number": "III.",
       "part": "",
-      "title": "Create knowledge"
+      "title": "Create Knowledge"
     },
     {
       "number": "IV.",
-      "part": "Exploit — capturing the value while it's live",
-      "title": "Outlearn everyone"
+      "part": "Part 2 — Exploitation",
+      "title": "Outlearn Everyone"
     },
     {
       "number": "V.",
       "part": "",
-      "title": "Get close to the source"
+      "title": "Go to the Source"
     },
     {
       "number": "VI.",
       "part": "",
-      "title": "Work the seams"
+      "title": "Work the Seams"
     },
     {
       "number": "VII.",
-      "part": "Expire — letting go before it costs you",
-      "title": "Hear what isn't said"
+      "part": "Part 3 — Expiration",
+      "title": "Hear What Isn’t Said"
     },
     {
       "number": "VIII.",
       "part": "",
-      "title": "Question what you know"
+      "title": "Question the Story"
     },
     {
       "number": "IX.",
       "part": "",
-      "title": "Compound your knowledge"
+      "title": "Compound Your Knowledge"
     }
   ],
   "endorsements_eyebrow": "Endorsements",
@@ -72,5 +72,6 @@
   ],
   "author_note_signature": "— Collin",
   "waitlist_heading": "Be the first to read it.",
-  "waitlist_subheading": "Waitlist subscribers get early chapters and first word when pre-orders open. Publishing June 8, 2027 from Harper Business."
+  "waitlist_subheading": "Waitlist subscribers get early chapters and first word when pre-orders open. Publishing June 8, 2027 from Harper Business.",
+  "argument_note": "The framework behind the book was recognized in 2026 with Stanford's AI in Teaching and Learning Thought Leadership award, for work on critical thinking in a world that knows everything."
 }

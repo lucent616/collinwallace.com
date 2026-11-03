@@ -63,6 +63,17 @@ collections:
             label: Bio (one paragraph per entry)
             widget: list
             field: {name: paragraph, label: Paragraph, widget: text, hint: "Markdown: **bold**, _italic_."}
+          - {name: honors_eyebrow, label: Recognition · eyebrow, widget: string, required: false, default: "Recognition"}
+          - name: honors
+            label: Recognition (awards, honors)
+            widget: list
+            required: false
+            fields:
+              - {name: year, label: Year, widget: string}
+              - {name: title, label: Title, widget: string}
+              - {name: org, label: Organization, widget: string, required: false}
+              - {name: detail, label: Detail, widget: text, required: false}
+              - {name: url, label: Link, widget: string, required: false}
           - {name: outro_heading, label: Outro · heading, widget: string}
           - {name: outro_subheading, label: Outro · subheading, widget: string}
 
@@ -76,6 +87,7 @@ collections:
           - {name: hero_blurb, label: Hero blurb, widget: text}
           - {name: waitlist_note, label: Hero · waitlist note, widget: string}
           - {name: argument_eyebrow, label: Argument section · eyebrow, widget: string}
+          - {name: argument_note, label: Argument · footnote (e.g. recognition), widget: text, required: false}
           - {name: argument_heading, label: Argument section · heading, widget: text}
           - name: argument_paragraphs
             label: Argument paragraphs

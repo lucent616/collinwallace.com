@@ -58,6 +58,24 @@ function AboutPage({ go }) {
         </div>
       </section>
 
+      {(about.honors || []).length > 0 && (
+        <section className="section-sm">
+          <div className="container-read">
+            <div className="eyebrow" style={{marginBottom: 18}}>{about.honors_eyebrow || "Recognition"}</div>
+            {(about.honors || []).map((h, i) => (
+              <div key={i} className="honor">
+                <div className="mono honor-year">{h.year}</div>
+                <div>
+                  <div className="h-md" style={{fontSize: 20}}>{h.url ? <a href={h.url} target="_blank" rel="noopener noreferrer" className="honor-link">{h.title}</a> : h.title}</div>
+                  {h.org && <div className="small" style={{marginTop: 4}}>{h.org}</div>}
+                  {h.detail && <p className="body" style={{marginTop: 10, fontSize: 15.5}}>{h.detail}</p>}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
       <section className="section">
         <div className="container">
           <SectionHead eyebrow="Press" title="Featured in." />
