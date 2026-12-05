@@ -11,6 +11,8 @@
   "essays_section_eyebrow": "The Newsletter",
   "essays_section_title": "Recent essays.",
   "essays_section_link": "Read all essays",
-  "book_section_eyebrow": "The Book — Coming June 2027",
-  "book_section_blurb": "Nine laws for becoming irreplaceable in a world that knows everything. Based on the popular Stanford course, and ten years of building, investing, and teaching, distilled into a single framework. Harper Business, June 8, 2027."
+  "book_section_eyebrow": "The Book — Now available for pre-order",
+  "book_section_blurb": "Ten years of teaching, investing, and writing, distilled into a single framework for anyone building in the AI era. Harper Business, June 8, 2027. Pre-order now in hardcover or Kindle.",
+  "book_section_cta_label": "Pre-order on Amazon",
+  "book_section_cta_url": "https://www.amazon.com/Perishable-Knowledge-Laws-Becoming-Irreplaceable/dp/0063569949"
 }
