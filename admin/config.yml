@@ -51,6 +51,8 @@ collections:
           - {name: essays_section_link, label: Essays section · link text, widget: string}
           - {name: book_section_eyebrow, label: Book teaser · eyebrow, widget: string}
           - {name: book_section_blurb, label: Book teaser · blurb, widget: text}
+          - {name: book_section_cta_label, label: Book teaser · button label, widget: string, required: false, default: "Pre-order on Amazon"}
+          - {name: book_section_cta_url, label: Book teaser · button link, widget: string, required: false}
 
       - file: data/site/about.json
         name: about
@@ -85,7 +87,24 @@ collections:
           - {name: title, label: Book title, widget: string}
           - {name: subtitle, label: Book subtitle, widget: string, required: false}
           - {name: hero_blurb, label: Hero blurb, widget: text}
-          - {name: waitlist_note, label: Hero · waitlist note, widget: string}
+          - {name: preorder_eyebrow, label: Pre-order · eyebrow, widget: string, required: false, default: "Pre-order the book"}
+          - name: retailers
+            label: Pre-order · retailers (first with "Primary" becomes the red button)
+            widget: list
+            required: false
+            fields:
+              - {name: name, label: Retailer, widget: string}
+              - {name: url, label: Link, widget: string}
+              - {name: primary, label: Primary button, widget: boolean, required: false, default: false}
+          - {name: preorder_note, label: Pre-order · note under buttons, widget: string, required: false}
+          - name: details
+            label: Book details (publisher, date, format, ISBN)
+            widget: list
+            required: false
+            fields:
+              - {name: label, label: Label, widget: string}
+              - {name: value, label: Value, widget: string}
+          - {name: waitlist_note, label: Hero · list note, widget: string}
           - {name: argument_eyebrow, label: Argument section · eyebrow, widget: string}
           - {name: argument_note, label: Argument · footnote (e.g. recognition), widget: text, required: false}
           - {name: argument_heading, label: Argument section · heading, widget: text}

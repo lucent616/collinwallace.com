@@ -11,7 +11,7 @@ const HOME_FALLBACK = {
   essays_section_eyebrow: "The Newsletter",
   essays_section_title: "Recent essays.",
   essays_section_link: "Read all essays",
-  book_section_eyebrow: "The Book — Coming June 2027",
+  book_section_eyebrow: "The Book — Now available for pre-order",
   book_section_blurb: "Ten years of teaching, investing, and writing, distilled into a single framework for anyone building in the AI era. Harper Business, June 8, 2027."
 };
 
@@ -175,9 +175,17 @@ function HomePage({ go, tweaks }) {
               <p className="body" style={{marginTop: 14, maxWidth: 500}}>
                 {home.book_section_blurb}
               </p>
-              <div style={{marginTop: 28, maxWidth: 440}}>
-                <EmailCapture cta="Join waitlist" placeholder="Your email address" />
-                <div className="capture-note">Tagged for the book list. No more than one update per month.</div>
+              <div style={{marginTop: 28, display:"flex", gap: 12, flexWrap:"wrap", alignItems:"center"}}>
+                {home.book_section_cta_url && (
+                  <a href={home.book_section_cta_url} target="_blank" rel="noopener" className="btn btn-accent">
+                    {home.book_section_cta_label || "Pre-order now"} <Arrow />
+                  </a>
+                )}
+                <a href="#/book" className="btn btn-ghost" onClick={(e)=>{e.preventDefault();go("book");}}>About the book</a>
+              </div>
+              <div style={{marginTop: 22, maxWidth: 440}}>
+                <EmailCapture cta="Join the list" placeholder="Your email address" />
+                <div className="capture-note">Early chapters and launch news. No more than one update per month.</div>
               </div>
             </Reveal>
           </div>

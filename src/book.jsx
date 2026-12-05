@@ -1,7 +1,11 @@
 // /book page
 
 const BOOK_FALLBACK = {
-  status_pill: "Harper Business · June 8, 2027",
+  status_pill: "Now available for pre-order · Harper Business · June 8, 2027",
+  preorder_eyebrow: "Pre-order the book",
+  retailers: [],
+  preorder_note: "",
+  details: [],
   title: "Perishable Knowledge.",
   subtitle: "9 Laws for Becoming Irreplaceable",
   hero_blurb: "",
@@ -45,8 +49,29 @@ function BookPage({ go }) {
               <p className="lede" style={{marginTop: 22, maxWidth: 540}}>
                 <Md>{book.hero_blurb}</Md>
               </p>
-              <div style={{marginTop: 32, maxWidth: 480}}>
-                <EmailCapture cta="Join waitlist" placeholder="Your email address" />
+              {(book.retailers || []).length > 0 && (
+                <div className="preorder" style={{marginTop: 32}}>
+                  {book.preorder_eyebrow && <div className="eyebrow" style={{marginBottom: 12}}>{book.preorder_eyebrow}</div>}
+                  <div className="preorder-row">
+                    {book.retailers.map((r, i) => (
+                      <a key={i} href={r.url} target="_blank" rel="noopener"
+                         className={"btn " + (r.primary ? "btn-accent" : "btn-ghost")}>
+                        {r.primary ? "Pre-order on " + r.name : r.name}{r.primary && <Arrow />}
+                      </a>
+                    ))}
+                  </div>
+                  {book.preorder_note && <div className="capture-note" style={{maxWidth: 520}}>{book.preorder_note}</div>}
+                </div>
+              )}
+              {(book.details || []).length > 0 && (
+                <dl className="book-details">
+                  {book.details.map((d, i) => (
+                    <div key={i}><dt>{d.label}</dt><dd>{d.value}</dd></div>
+                  ))}
+                </dl>
+              )}
+              <div style={{marginTop: 28, maxWidth: 480}}>
+                <EmailCapture cta="Join the list" placeholder="Your email address" />
                 <div className="capture-note">{book.waitlist_note}</div>
               </div>
             </div>
@@ -151,7 +176,7 @@ function BookPage({ go }) {
             <h2>{book.waitlist_heading}</h2>
             <p>{book.waitlist_subheading}</p>
             <div style={{maxWidth: 520}}>
-              <EmailCapture cta="Join waitlist" placeholder="Your email address" />
+              <EmailCapture cta="Join the list" placeholder="Your email address" />
             </div>
           </div>
         </div>

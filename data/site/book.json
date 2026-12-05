@@ -1,9 +1,44 @@
 {
-  "status_pill": "Harper Business · June 8, 2027",
+  "status_pill": "Now available for pre-order · Harper Business · June 8, 2027",
   "title": "Perishable Knowledge.",
   "subtitle": "9 Laws for Becoming Irreplaceable",
   "hero_blurb": "Everyone is asking the same question: how do I stay valuable in a world that knows everything? The answer is older than AI. Based on the popular Stanford University course, here are nine laws for finding your edge.",
-  "waitlist_note": "Waitlist subscribers get early chapters, notes from the margins, and first word when pre-orders open.",
+  "preorder_eyebrow": "Pre-order the book",
+  "retailers": [
+    {
+      "name": "Amazon",
+      "url": "https://www.amazon.com/Perishable-Knowledge-Laws-Becoming-Irreplaceable/dp/0063569949",
+      "primary": true
+    },
+    {
+      "name": "HarperCollins",
+      "url": "https://www.harpercollins.com/products/perishable-knowledge-collin-wallace"
+    },
+    {
+      "name": "Target",
+      "url": "https://www.target.com/p/perishable-knowledge-by-collin-wallace-hardcover/-/A-1015767392"
+    }
+  ],
+  "preorder_note": "Hardcover and Kindle. Pre-orders count toward launch week, which is the week that decides whether a book gets found.",
+  "details": [
+    {
+      "label": "Publisher",
+      "value": "Harper Business"
+    },
+    {
+      "label": "On sale",
+      "value": "June 8, 2027"
+    },
+    {
+      "label": "Format",
+      "value": "Hardcover · 320 pages · Kindle"
+    },
+    {
+      "label": "ISBN",
+      "value": "978-0-06-356994-2"
+    }
+  ],
+  "waitlist_note": "Pre-order updates, early chapters, and notes from the margins. Nothing more than once a month.",
   "argument_eyebrow": "The Argument",
   "argument_heading": "Success has never belonged to the smartest person in the room. Not before AI — and not now.",
   "argument_paragraphs": [
@@ -71,7 +106,7 @@
     "I started writing _Perishable Knowledge_ as a newsletter because I wanted to think out loud about what that looked like. The book is what happens when you follow a good question for four years and discover it is bigger than you thought."
   ],
   "author_note_signature": "— Collin",
-  "waitlist_heading": "Be the first to read it.",
-  "waitlist_subheading": "Waitlist subscribers get early chapters and first word when pre-orders open. Publishing June 8, 2027 from Harper Business.",
+  "waitlist_heading": "Already pre-ordered? Stay close.",
+  "waitlist_subheading": "Join the book list for early chapters, notes from the margins, and launch-week news. Publishing June 8, 2027 from Harper Business.",
   "argument_note": "The framework behind the book was recognized in 2026 with Stanford's AI in Teaching and Learning Thought Leadership award, for work on critical thinking in a world that knows everything."
 }
