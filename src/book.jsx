@@ -71,7 +71,7 @@ function BookPage({ go }) {
                 </dl>
               )}
               <div style={{marginTop: 28, maxWidth: 480}}>
-                <EmailCapture cta="Join the list" placeholder="Your email address" />
+                <EmailCapture kind="waitlist" cta="Join the list" placeholder="Your email address" />
                 <div className="capture-note">{book.waitlist_note}</div>
               </div>
             </div>
@@ -176,7 +176,7 @@ function BookPage({ go }) {
             <h2>{book.waitlist_heading}</h2>
             <p>{book.waitlist_subheading}</p>
             <div style={{maxWidth: 520}}>
-              <EmailCapture cta="Join the list" placeholder="Your email address" />
+              <EmailCapture kind="waitlist" cta="Join the list" placeholder="Your email address" />
             </div>
           </div>
         </div>

@@ -184,7 +184,7 @@ function HomePage({ go, tweaks }) {
                 <a href="#/book" className="btn btn-ghost" onClick={(e)=>{e.preventDefault();go("book");}}>About the book</a>
               </div>
               <div style={{marginTop: 22, maxWidth: 440}}>
-                <EmailCapture cta="Join the list" placeholder="Your email address" />
+                <EmailCapture kind="waitlist" cta="Join the list" placeholder="Your email address" />
                 <div className="capture-note">Early chapters and launch news. No more than one update per month.</div>
               </div>
             </Reveal>
