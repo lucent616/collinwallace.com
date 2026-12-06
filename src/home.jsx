@@ -177,7 +177,7 @@ function HomePage({ go, tweaks }) {
               </p>
               <div style={{marginTop: 28, display:"flex", gap: 12, flexWrap:"wrap", alignItems:"center"}}>
                 {home.book_section_cta_url && (
-                  <a href={home.book_section_cta_url} target="_blank" rel="noopener" className="btn btn-accent">
+                  <a href={home.book_section_cta_url} target="_blank" rel="noopener" className={"btn btn-accent" + (/amazon\./i.test(home.book_section_cta_url) ? " btn-retailer-amazon" : "")}>
                     {home.book_section_cta_label || "Pre-order now"} <Arrow />
                   </a>
                 )}
