@@ -55,7 +55,7 @@ function BookPage({ go }) {
                   <div className="preorder-row">
                     {book.retailers.map((r, i) => (
                       <a key={i} href={r.url} target="_blank" rel="noopener"
-                         className={"btn " + (r.primary ? "btn-accent" : "btn-ghost")}>
+                         className={"btn " + (r.primary ? "btn-accent" : "btn-ghost") + " btn-retailer-" + String(r.name||"").toLowerCase().replace(/[^a-z0-9]+/g,"-")}>
                         {r.primary ? "Pre-order on " + r.name : r.name}{r.primary && <Arrow />}
                       </a>
                     ))}
