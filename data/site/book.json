@@ -4,21 +4,199 @@
   "subtitle": "9 Laws for Becoming Irreplaceable",
   "hero_blurb": "Everyone is asking the same question: how do I stay valuable in a world that knows everything? The answer is older than AI. Based on the popular Stanford University course, here are nine laws for finding your edge.",
   "preorder_eyebrow": "Pre-order the book",
-  "retailers": [
-    {
-      "name": "Amazon",
-      "url": "https://www.amazon.com/Perishable-Knowledge-Laws-Becoming-Irreplaceable/dp/0063569949",
-      "primary": true
-    },
-    {
-      "name": "HarperCollins",
-      "url": "https://www.harpercollins.com/products/perishable-knowledge-collin-wallace"
-    },
-    {
-      "name": "Target",
-      "url": "https://www.target.com/p/perishable-knowledge-by-collin-wallace-hardcover/-/A-1015767392"
-    }
-  ],
+  "buy": {
+    "primary": [
+      {
+        "name": "Amazon",
+        "url": "https://www.amazon.com/Perishable-Knowledge-Laws-Becoming-Irreplaceable/dp/0063569949",
+        "badge": "amazon"
+      },
+      {
+        "name": "Barnes & Noble",
+        "url": "https://aps.harpercollins.com/hc?isbn=9780063569942&retailer=barnesandnoble"
+      },
+      {
+        "name": "Bookshop.org",
+        "url": "https://bookshop.org/a/397/9780063569942"
+      }
+    ],
+    "more_label": "More ways to buy",
+    "groups": [
+      {
+        "label": "Hardcover",
+        "items": [
+          {
+            "name": "Target",
+            "url": "https://aps.harpercollins.com/hc?isbn=9780063569942&retailer=target"
+          },
+          {
+            "name": "Walmart",
+            "url": "https://aps.harpercollins.com/hc?isbn=9780063569942&retailer=walmart"
+          },
+          {
+            "name": "Books-A-Million",
+            "url": "https://aps.harpercollins.com/hc?isbn=9780063569942&retailer=booksamillion"
+          },
+          {
+            "name": "Hudson Booksellers",
+            "url": "https://aps.harpercollins.com/hc?isbn=9780063569942&retailer=hudsonbooksellers"
+          },
+          {
+            "name": "HarperCollins",
+            "url": "https://www.harpercollins.com/products/perishable-knowledge-collin-wallace"
+          }
+        ]
+      },
+      {
+        "label": "Ebook",
+        "items": [
+          {
+            "name": "Kindle",
+            "url": "https://www.amazon.com/Perishable-Knowledge-Laws-Becoming-Irreplaceable-ebook/dp/B0HLSJV8HQ"
+          },
+          {
+            "name": "Apple Books",
+            "url": "https://aps.harpercollins.com/hc?isbn=9780063569942&retailer=apple"
+          },
+          {
+            "name": "Google Play",
+            "url": "https://aps.harpercollins.com/hc?isbn=9780063569942&retailer=googleplay"
+          },
+          {
+            "name": "Kobo",
+            "url": "https://aps.harpercollins.com/hc?isbn=9780063569942&retailer=kobo"
+          },
+          {
+            "name": "Nook",
+            "url": "https://aps.harpercollins.com/hc?isbn=9780063569942&retailer=barnesandnoble"
+          },
+          {
+            "name": "ebooks.com",
+            "url": "https://www.ebooks.com/en-us/search/?term=9780063569942"
+          }
+        ]
+      },
+      {
+        "label": "Audiobook",
+        "items": [
+          {
+            "name": "Audible",
+            "url": "https://aps.harpercollins.com/hc?isbn=9780063569942&retailer=amazon&locale=us"
+          },
+          {
+            "name": "Libro.fm",
+            "url": "https://libro.fm/audiobooks/9780063569942"
+          },
+          {
+            "name": "Apple Books",
+            "url": "https://aps.harpercollins.com/hc?isbn=9780063569942&retailer=apple"
+          },
+          {
+            "name": "Spotify",
+            "url": "https://aps.harpercollins.com/hc?isbn=9780063569942&retailer=spotify&locale=us"
+          },
+          {
+            "name": "Audiobooks.com",
+            "url": "https://aps.harpercollins.com/hc?isbn=9780063569942&retailer=audiobooks"
+          },
+          {
+            "name": "Downpour",
+            "url": "https://aps.harpercollins.com/hc?isbn=9780063569942&retailer=downpour"
+          }
+        ]
+      }
+    ],
+    "indies_label": "Independent bookstores",
+    "indies_note": "Every store below stocks the book. Buying local keeps it on a shelf where someone can stumble onto it.",
+    "indies": [
+      {
+        "name": "Kepler's Books",
+        "city": "Menlo Park, CA",
+        "lat": 37.4536,
+        "lng": -122.1817,
+        "url": "https://aps.harpercollins.com/hc?isbn=9780063569942&retailer=keplers"
+      },
+      {
+        "name": "Books Inc.",
+        "city": "San Francisco Bay Area",
+        "lat": 37.7805,
+        "lng": -122.4396,
+        "url": "https://aps.harpercollins.com/hc?isbn=9780063569942&retailer=booksinc"
+      },
+      {
+        "name": "Book Passage",
+        "city": "Corte Madera, CA",
+        "lat": 37.9254,
+        "lng": -122.5153,
+        "url": "https://aps.harpercollins.com/hc?isbn=9780063569942&retailer=bookpassage"
+      },
+      {
+        "name": "Powell's Books",
+        "city": "Portland, OR",
+        "lat": 45.5231,
+        "lng": -122.6813,
+        "url": "https://aps.harpercollins.com/hc?isbn=9780063569942&retailer=powells"
+      },
+      {
+        "name": "Changing Hands",
+        "city": "Tempe, AZ",
+        "lat": 33.4107,
+        "lng": -111.929,
+        "url": "https://aps.harpercollins.com/hc?isbn=9780063569942&retailer=changinghands"
+      },
+      {
+        "name": "Tattered Cover",
+        "city": "Denver, CO",
+        "lat": 39.7392,
+        "lng": -104.9903,
+        "url": "https://aps.harpercollins.com/hc?isbn=9780063569942&retailer=tatteredcover"
+      },
+      {
+        "name": "BookPeople",
+        "city": "Austin, TX",
+        "lat": 30.2711,
+        "lng": -97.753,
+        "url": "https://aps.harpercollins.com/hc?isbn=9780063569942&retailer=bookpeople"
+      },
+      {
+        "name": "Schuler Books",
+        "city": "Grand Rapids, MI",
+        "lat": 42.9634,
+        "lng": -85.6681,
+        "url": "https://aps.harpercollins.com/hc?isbn=9780063569942&retailer=schuler"
+      },
+      {
+        "name": "Books & Books",
+        "city": "Coral Gables, FL",
+        "lat": 25.7503,
+        "lng": -80.2578,
+        "url": "https://aps.harpercollins.com/hc?isbn=9780063569942&retailer=booksandbooks"
+      },
+      {
+        "name": "Harvard Book Store",
+        "city": "Cambridge, MA",
+        "lat": 42.3722,
+        "lng": -71.117,
+        "url": "https://aps.harpercollins.com/hc?isbn=9780063569942&retailer=harvard"
+      },
+      {
+        "name": "Porter Square Books",
+        "city": "Cambridge, MA",
+        "lat": 42.3884,
+        "lng": -71.119,
+        "url": "https://aps.harpercollins.com/hc?isbn=9780063569942&retailer=portersquare"
+      },
+      {
+        "name": "Brookline Booksmith",
+        "city": "Brookline, MA",
+        "lat": 42.3418,
+        "lng": -71.1212,
+        "url": "https://www.brooklinebooksmith.com/book/9780063569942"
+      }
+    ],
+    "indie_finder_label": "Find another indie near you",
+    "indie_finder_url": "https://www.indiebound.org/indie-store-finder"
+  },
   "preorder_note": "Hardcover and Kindle. Pre-orders count toward launch week, which is the week that decides whether a book gets found.",
   "details": [
     {
