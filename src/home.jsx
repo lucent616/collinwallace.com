@@ -176,11 +176,15 @@ function HomePage({ go, tweaks }) {
                 {home.book_section_blurb}
               </p>
               <div style={{marginTop: 28, display:"flex", gap: 12, flexWrap:"wrap", alignItems:"center"}}>
-                {home.book_section_cta_url && (
-                  <a href={home.book_section_cta_url} target="_blank" rel="noopener" className={"btn btn-accent" + (/amazon\./i.test(home.book_section_cta_url) ? " btn-retailer-amazon" : "")}>
+                {home.book_section_cta_url && (/amazon\./i.test(home.book_section_cta_url) ? (
+                  <a href={home.book_section_cta_url} target="_blank" rel="noopener" className="amazon-badge" aria-label="Pre-order Perishable Knowledge at Amazon">
+                    <img src="assets/logos/available-at-amazon.svg" alt="Available at Amazon" />
+                  </a>
+                ) : (
+                  <a href={home.book_section_cta_url} target="_blank" rel="noopener" className="btn btn-accent">
                     {home.book_section_cta_label || "Pre-order now"} <Arrow />
                   </a>
-                )}
+                ))}
                 <a href="#/book" className="btn btn-ghost" onClick={(e)=>{e.preventDefault();go("book");}}>About the book</a>
               </div>
               <div style={{marginTop: 22, maxWidth: 440}}>
