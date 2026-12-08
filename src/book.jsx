@@ -54,10 +54,15 @@ function BookPage({ go }) {
                   {book.preorder_eyebrow && <div className="eyebrow" style={{marginBottom: 12}}>{book.preorder_eyebrow}</div>}
                   <div className="preorder-row">
                     {book.retailers.map((r, i) => (
-                      <a key={i} href={r.url} target="_blank" rel="noopener"
-                         className={"btn " + (r.primary ? "btn-accent" : "btn-ghost") + " btn-retailer-" + String(r.name||"").toLowerCase().replace(/[^a-z0-9]+/g,"-")}>
-                        {r.primary ? "Pre-order on " + r.name : r.name}{r.primary && <Arrow />}
-                      </a>
+                      /amazon/i.test(r.name) ? (
+                        <a key={i} href={r.url} target="_blank" rel="noopener" className="amazon-badge" aria-label={"Pre-order " + (book.title||"the book") + " at Amazon"}>
+                          <img src="assets/logos/available-at-amazon.svg" alt="Available at Amazon" />
+                        </a>
+                      ) : (
+                        <a key={i} href={r.url} target="_blank" rel="noopener" className={"btn " + (r.primary ? "btn-accent" : "btn-ghost")}>
+                          {r.primary ? "Pre-order at " + r.name : r.name}{r.primary && <Arrow />}
+                        </a>
+                      )
                     ))}
                   </div>
                   {book.preorder_note && <div className="capture-note" style={{maxWidth: 520}}>{book.preorder_note}</div>}
