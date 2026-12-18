@@ -17,9 +17,9 @@ const SUBSTACK = /https:\/\/collinwallace\.substack\.com\/subscribe/;
 // Every EmailCapture placement on the site, by page. If you add or remove one,
 // update this table — the test also asserts the *count* so a lost box is noticed.
 const CAPTURE_BOXES = {
-  home:    { subscribe: 2, waitlist: 1 },   // hero (one of several layouts) + final block; book waitlist
+  home:    { subscribe: 2, waitlist: 0 },   // hero + final block (the book section links out to retailers instead)
   writing: { subscribe: 2, waitlist: 0 },
-  book:    { subscribe: 0, waitlist: 2 },
+  book:    { subscribe: 0, waitlist: 1 },   // closing band only; the hero is reserved for pre-order links
   about:   { subscribe: 1, waitlist: 0 },
 };
 
@@ -175,7 +175,7 @@ test("no form on the site can succeed without a network submission", async ({ pa
         page.waitForURL(SUBSTACK, { timeout: 5000 }).catch(() => {}),
         page.waitForResponse(RELAY, { timeout: 5000 }).catch(() => {}),
       ]);
-      await page.waitForTimeout(200);
+      await page.waitForTimeout(600); // subscribe boxes defer the Substack hand-off ~150ms so the analytics beacon leaves first
       expect(posts.length + hits.length, `form #${i} on /${route} submitted nothing`).toBeGreaterThan(0);
     }
   }

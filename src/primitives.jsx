@@ -25,14 +25,17 @@ function EmailCapture({ placeholder = "you@domain.com", cta = "Subscribe", note,
     if (sending || !email || !/.+@.+\..+/.test(email)) return;
     if (bot) return;
     setSending(true);
+    const page = (window.location.hash || "#/home").replace(/^#\/?/, "");
     try {
-      await submitForm(formKind, { email, page: (window.location.hash || "#/home").replace(/^#\/?/, "") }, { noMailto: true });
+      await submitForm(formKind, { email, page }, { noMailto: true });
     } catch (err) {
       // Relay failed — still hand off to Substack below so the signup isn't lost.
       console.error("subscribe relay failed", err);
     }
     setDone(true);
-    window.location.assign(substackSubscribeUrl(email));
+    track(formKind === "waitlist" ? "waitlist_signup" : "newsletter_signup", { page });
+    // Give the analytics beacon a moment to leave before navigating to Substack.
+    setTimeout(() => window.location.assign(substackSubscribeUrl(email)), 150);
   };
   if (done) {
     return (
@@ -128,7 +131,8 @@ async function submitForm(kind, fields, opts = {}) {
   const prefix = (cfg && cfg.subject_prefix) || "[collinwallace.com]";
   const subject = prefix + " " + kind + (fields.name ? " from " + fields.name : "");
   if (key) {
-    const body = { access_key: key, subject, from_name: fields.name || "Website form", replyto: fields.email || "", form: kind, ...fields };
+    const utm = (typeof getUtms === "function") ? getUtms() : {};
+    const body = { access_key: key, subject, from_name: fields.name || "Website form", replyto: fields.email || "", form: kind, ...fields, ...utm };
     const res = await fetch("https://api.web3forms.com/submit", {
       method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(body)
     });

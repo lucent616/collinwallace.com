@@ -88,14 +88,43 @@ collections:
           - {name: subtitle, label: Book subtitle, widget: string, required: false}
           - {name: hero_blurb, label: Hero blurb, widget: text}
           - {name: preorder_eyebrow, label: Pre-order · eyebrow, widget: string, required: false, default: "Pre-order the book"}
-          - name: retailers
-            label: Pre-order · retailers (first with "Primary" becomes the red button)
-            widget: list
+          - name: buy
+            label: Where to buy
+            widget: object
             required: false
             fields:
-              - {name: name, label: Retailer, widget: string}
-              - {name: url, label: Link, widget: string}
-              - {name: primary, label: Primary button, widget: boolean, required: false, default: false}
+              - name: primary
+                label: Primary retailers (shown in the hero; set badge to "amazon" for the Amazon badge)
+                widget: list
+                fields:
+                  - {name: name, label: Retailer, widget: string}
+                  - {name: url, label: Link, widget: string}
+                  - {name: badge, label: Badge, widget: select, options: ["", "amazon"], required: false}
+              - {name: more_label, label: "More ways to buy" button text, widget: string, required: false}
+              - name: groups
+                label: Other retailers, grouped by format
+                widget: list
+                fields:
+                  - {name: label, label: Group (e.g. Hardcover, Ebook, Audiobook), widget: string}
+                  - name: items
+                    label: Retailers
+                    widget: list
+                    fields:
+                      - {name: name, label: Retailer, widget: string}
+                      - {name: url, label: Link, widget: string}
+              - {name: indies_label, label: Independents · heading, widget: string, required: false}
+              - {name: indies_note, label: Independents · note, widget: text, required: false}
+              - name: indies
+                label: Independent bookstores (lat/lng drive the "near you" ordering)
+                widget: list
+                fields:
+                  - {name: name, label: Store, widget: string}
+                  - {name: city, label: City, ST, widget: string}
+                  - {name: lat, label: Latitude, widget: number, value_type: float}
+                  - {name: lng, label: Longitude, widget: number, value_type: float}
+                  - {name: url, label: Link, widget: string}
+              - {name: indie_finder_label, label: Indie finder · link text, widget: string, required: false}
+              - {name: indie_finder_url, label: Indie finder · URL, widget: string, required: false}
           - {name: preorder_note, label: Pre-order · note under buttons, widget: string, required: false}
           - name: details
             label: Book details (publisher, date, format, ISBN)
@@ -254,6 +283,19 @@ collections:
           - {name: provider, label: Provider, widget: hidden, default: web3forms}
           - {name: web3forms_access_key, label: Web3Forms access key, widget: string, required: false, hint: "Paste the key emailed by web3forms.com. Leave blank and forms fall back to opening an email."}
           - {name: subject_prefix, label: Email subject prefix, widget: string, default: "[collinwallace.com]"}
+
+  - name: analytics
+    label: Analytics
+    description: Which analytics provider the site loads. Events (retailer clicks, signups) are sent to whichever is configured.
+    files:
+      - file: data/site/analytics.json
+        name: analytics
+        label: Analytics settings
+        fields:
+          - {name: provider, label: Provider, widget: select, options: ["none", "plausible", "ga4"], default: none}
+          - {name: plausible_domain, label: Plausible · site domain, widget: string, required: false, default: collinwallace.com}
+          - {name: ga4_measurement_id, label: Google Analytics 4 · Measurement ID (G-XXXXXXX), widget: string, required: false}
+          - {name: track_localhost, label: Also track on localhost (debug), widget: boolean, required: false, default: false}
 
   - name: profile
     label: Credentials

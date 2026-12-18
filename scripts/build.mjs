@@ -7,7 +7,7 @@ import { readFileSync, writeFileSync, mkdirSync, watch, statSync } from "node:fs
 import { transformSync } from "@babel/core";
 import { minify } from "terser";
 
-const ORDER = ["data", "cms", "primitives", "chrome", "home", "writing", "book", "speaking", "about", "contact", "app"];
+const ORDER = ["data", "cms", "analytics", "primitives", "chrome", "home", "writing", "book", "speaking", "about", "contact", "app"];
 
 async function build() {
   const t0 = Date.now();
