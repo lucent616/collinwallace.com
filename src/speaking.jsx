@@ -24,6 +24,7 @@ function SpeakingPage({ go }) {
         name: form.name, email: form.email, organization: form.org, event: form.event,
         event_date: form.date, audience_size: form.size, topic: form.topic, message: form.message
       });
+      track("speaking_submit", {});
       if (r.via === "relay") setSent(true);
     } catch (err) {
       setError("Something went wrong sending that. Please email me directly instead.");

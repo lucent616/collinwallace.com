@@ -35,16 +35,24 @@ function Header({ route, go }) {
           {nav.map((n) => link(n.key, n.label))}
         </nav>
         <div style={{display:"flex", alignItems:"center", gap: 12}}>
-          <a href="#/home#subscribe" className="subscribe-chip hide-mobile" onClick={(e) => {
-            e.preventDefault();
-            go("home");
-            setTimeout(() => {
+          {route === "book" ? (
+            <a href="#/book#subscribe" className="subscribe-chip hide-mobile" onClick={(e) => {
+              e.preventDefault();
+              track("cta_click", {label:"header_subscribe", page: route});
               const el = document.getElementById("subscribe-footer");
               if (el) el.scrollIntoView({behavior:"smooth", block:"start"});
-            }, 50);
-          }}>
-            Subscribe <Arrow />
-          </a>
+            }}>
+              Subscribe <Arrow />
+            </a>
+          ) : (
+            <a href="#/book" className="subscribe-chip hide-mobile" onClick={(e) => {
+              e.preventDefault();
+              track("cta_click", {label:"header_preorder", page: route});
+              go("book");
+            }}>
+              Pre-order the book <Arrow />
+            </a>
+          )}
           <button className="hamburger" onClick={() => setOpen(!open)} aria-label="menu">
             <span /><span /><span />
           </button>

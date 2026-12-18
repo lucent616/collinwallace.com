@@ -19,6 +19,7 @@ function ContactPage({ go }) {
         name: form.name, email: form.email, organization: form.org, event_date: form.date,
         audience_size: form.size, outlet: form.outlet, deadline: form.deadline, message: form.message
       });
+      track("contact_submit", { kind: label });
       if (r.via === "relay") setSent(true);
     } catch (err) {
       setError("Something went wrong sending that. Please email me directly instead.");

@@ -5,14 +5,16 @@
     "Entrepreneur.",
     "Lecturer at Stanford University."
   ],
-  "lede": "I write about _Perishable Knowledge_ — the idea that the best founders exploit time-bound information advantages. I'm a venture capitalist and a lecturer at Stanford University, and my book by the same name is coming from Harper Business in June 2027.",
+  "lede": "I write about _Perishable Knowledge_ — the idea that the best founders exploit time-bound information advantages. I'm a venture capitalist and a lecturer at Stanford University, and the book by the same name is out from Harper Business in June 2027. You can pre-order it now.",
   "subscribe_note": "New essay every week. Unsubscribe in one click.",
   "subscribe_note_with_count": "31,400+ reads. New essay every week. Unsubscribe in one click.",
   "essays_section_eyebrow": "The Newsletter",
   "essays_section_title": "Recent essays.",
   "essays_section_link": "Read all essays",
   "book_section_eyebrow": "The Book — Now available for pre-order",
-  "book_section_blurb": "Ten years of teaching, investing, and writing, distilled into a single framework for anyone building in the AI era. Harper Business, June 8, 2027. Pre-order now in hardcover or Kindle.",
+  "book_section_blurb": "Based on the popular Stanford course. Nine laws for finding, exploiting, and renewing the knowledge that makes you irreplaceable — drawn from ten years of teaching, investing, and building. Harper Business, June 8, 2027.",
   "book_section_cta_label": "Pre-order on Amazon",
-  "book_section_cta_url": "https://www.amazon.com/Perishable-Knowledge-Laws-Becoming-Irreplaceable/dp/0063569949"
+  "book_section_cta_url": "https://www.amazon.com/Perishable-Knowledge-Laws-Becoming-Irreplaceable/dp/0063569949",
+  "hero_book_pill": "Now available for pre-order",
+  "hero_book_meta": "Harper Business · June 8, 2027"
 }

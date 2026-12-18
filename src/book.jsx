@@ -99,14 +99,14 @@ function BuyBox({ buy, title, eyebrow, note }) {
       {eyebrow && <div className="eyebrow" style={{marginBottom: 12}}>{eyebrow}</div>}
       <div className="preorder-row">
         {(buy.primary || []).map((r, i) => r.badge === "amazon" ? (
-          <a key={i} href={r.url} target="_blank" rel="noopener" className="amazon-badge" aria-label={"Pre-order " + (title || "the book") + " at Amazon"}>
+          <a key={i} href={r.url} target="_blank" rel="noopener" className="amazon-badge" aria-label={"Pre-order " + (title || "the book") + " at Amazon"} onClick={() => track("outbound_retailer", {retailer:"Amazon", format:"hardcover", page:"book", placement:"hero"})}>
             <img src="assets/logos/available-at-amazon.svg" alt="Available at Amazon" />
           </a>
         ) : (
-          <a key={i} href={r.url} target="_blank" rel="noopener" className="btn btn-ghost">{r.name}</a>
+          <a key={i} href={r.url} target="_blank" rel="noopener" className="btn btn-ghost" onClick={() => track("outbound_retailer", {retailer:r.name, format:"hardcover", page:"book", placement:"hero"})}>{r.name}</a>
         ))}
         {((buy.groups || []).length > 0 || indies.length > 0) && (
-          <button type="button" className={"btn btn-link buy-more" + (open ? " is-open" : "")} aria-expanded={open} onClick={() => setOpen(!open)}>
+          <button type="button" className={"btn btn-link buy-more" + (open ? " is-open" : "")} aria-expanded={open} onClick={() => { if (!open) track("buy_panel_open", {page:"book"}); setOpen(!open); }}>
             {buy.more_label || "More ways to buy"} <span className="buy-caret" aria-hidden="true">▾</span>
           </button>
         )}
@@ -121,7 +121,7 @@ function BuyBox({ buy, title, eyebrow, note }) {
                 <div className="buy-group-label">{g.label}</div>
                 <ul>
                   {(g.items || []).map((it, j) => (
-                    <li key={j}><a href={it.url} target="_blank" rel="noopener">{it.name}</a></li>
+                    <li key={j}><a href={it.url} target="_blank" rel="noopener" onClick={() => track("outbound_retailer", {retailer:it.name, format:(g.label||"").toLowerCase(), page:"book", placement:"panel"})}>{it.name}</a></li>
                   ))}
                 </ul>
               </div>
@@ -150,7 +150,7 @@ function BuyBox({ buy, title, eyebrow, note }) {
                 <ul className={"buy-indie-list " + (loc ? "buy-indie-near" : "")}>
                   {near.map((s, i) => (
                     <li key={i}>
-                      <a href={s.url} target="_blank" rel="noopener">{s.name}</a>
+                      <a href={s.url} target="_blank" rel="noopener" onClick={() => track("outbound_retailer", {retailer:s.name, format:"indie", page:"book", placement:"near"})}>{s.name}</a>
                       <span className="buy-indie-meta">{s.city}{isFinite(s.mi) && s.mi < 3000 ? " · " + Math.round(s.mi) + " mi" : ""}</span>
                     </li>
                   ))}
@@ -161,7 +161,7 @@ function BuyBox({ buy, title, eyebrow, note }) {
                 <ul className="buy-indie-list">
                   {rest.map((s, i) => (
                     <li key={i}>
-                      <a href={s.url} target="_blank" rel="noopener">{s.name}</a>
+                      <a href={s.url} target="_blank" rel="noopener" onClick={() => track("outbound_retailer", {retailer:s.name, format:"indie", page:"book", placement:"all"})}>{s.name}</a>
                       <span className="buy-indie-meta">{s.city}</span>
                     </li>
                   ))}
@@ -188,9 +188,26 @@ function BuyBox({ buy, title, eyebrow, note }) {
 function BookPage({ go }) {
   const book = useCmsData("data/site/book.json", BOOK_FALLBACK);
 
+  const heroRef = React.useRef(null);
+  const [barVisible, setBarVisible] = useBuyState(false);
+  useBuyEffect(() => {
+    const onScroll = () => {
+      const el = heroRef.current; if (!el) return;
+      const past = el.getBoundingClientRect().bottom < 0;
+      const band = document.getElementById("subscribe-footer");
+      const nearEnd = band && band.getBoundingClientRect().top < window.innerHeight;
+      setBarVisible(past && !nearEnd);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  const primary = (book.buy && book.buy.primary) || [];
+  const amazon = primary.find((r) => r.badge === "amazon");
+  const others = primary.filter((r) => r.badge !== "amazon");
+
   return (
     <div>
-      <section className="section book-hero">
+      <section className="section book-hero" ref={heroRef}>
         <div className="container">
           <div className="grid-hero book-hero-grid">
             <div style={{width:"100%", maxWidth: 300}}>
@@ -209,16 +226,10 @@ function BookPage({ go }) {
               </p>
               {book.buy && <BuyBox buy={book.buy} title={book.title} eyebrow={book.preorder_eyebrow} note={book.preorder_note} />}
               {(book.details || []).length > 0 && (
-                <dl className="book-details">
-                  {book.details.map((d, i) => (
-                    <div key={i}><dt>{d.label}</dt><dd>{d.value}</dd></div>
-                  ))}
-                </dl>
+                <p className="book-meta">
+                  {book.details.map((d, i) => <span key={i}>{d.value}</span>)}
+                </p>
               )}
-              <div style={{marginTop: 28, maxWidth: 480}}>
-                <EmailCapture kind="waitlist" cta="Join the list" placeholder="Your email address" />
-                <div className="capture-note">{book.waitlist_note}</div>
-              </div>
             </div>
           </div>
         </div>
@@ -244,6 +255,7 @@ function BookPage({ go }) {
         </div>
       </section>
 
+      {/* Table of contents */}
       <section className="section" style={{background: "var(--bg-2)", borderTop: "1px solid var(--rule)", borderBottom: "1px solid var(--rule)"}}>
         <div className="container">
           <div className="grid-2" style={{gridTemplateColumns: "minmax(0,1fr) minmax(0,1.4fr)", alignItems:"start"}}>
@@ -315,7 +327,7 @@ function BookPage({ go }) {
         </div>
       </section>
 
-      <section className="subscribe-hero">
+      <section id="subscribe-footer" className="subscribe-hero">
         <div className="container" style={{position:"relative", zIndex:1}}>
           <div style={{maxWidth: 720}}>
             <h2>{book.waitlist_heading}</h2>
@@ -326,6 +338,22 @@ function BookPage({ go }) {
           </div>
         </div>
       </section>
+
+      {/* Sticky pre-order bar once the hero has scrolled away */}
+      {primary.length > 0 && (
+        <div className={"buy-bar" + (barVisible ? " visible" : "")} aria-hidden={!barVisible}>
+          <div className="container buy-bar-inner">
+            <div className="buy-bar-title">
+              <img src="assets/img/book-cover.webp" alt="" width="28" />
+              <span><strong>Perishable Knowledge</strong><span className="hide-mobile"> · Hardcover &amp; Kindle · June 8, 2027</span></span>
+            </div>
+            <div className="buy-bar-actions">
+              {amazon && <a href={amazon.url} target="_blank" rel="noopener" className="amazon-badge" onClick={() => track("outbound_retailer", {retailer:"Amazon", format:"hardcover", page:"book", placement:"sticky"})}><img src="assets/logos/available-at-amazon.svg" alt="Available at Amazon" /></a>}
+              {others.map((r, i) => <a key={i} href={r.url} target="_blank" rel="noopener" className="btn btn-ghost hide-mobile" onClick={() => track("outbound_retailer", {retailer:r.name, format:"hardcover", page:"book", placement:"sticky"})}>{r.name}</a>)}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -77,7 +77,7 @@ function App() {
         <Page go={go} tweaks={tweaks} />
       </main>
       <Footer go={go} />
-      <FloatingSubscribe visible={floatVisible && route !== "contact"} onClick={() => {
+      <FloatingSubscribe visible={floatVisible && route !== "contact" && route !== "book"} onClick={() => {
         go("home");
         setTimeout(()=>{
           const el = document.getElementById("subscribe-footer");
